@@ -34,12 +34,11 @@ public class Membership {
 
     protected Membership() {}
 
-    public Membership(Member member, Plan plan, LocalDate startDate) {
+    public Membership(Member member, Plan plan, LocalDate startDate, LocalDate endDate) {
         this.member = member;
         this.plan = plan;
         this.startDate = startDate;
-        this.endDate = startDate.plusMonths(1); // Assuming a default duration of 1 month for the membership
-        //come back to this later to set the end date based on the plan's duration
+        this.endDate = endDate;
     }
 
     public Long getId() { return id; }
