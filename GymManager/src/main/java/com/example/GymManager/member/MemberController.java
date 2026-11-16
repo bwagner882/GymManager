@@ -1,7 +1,6 @@
 package com.example.GymManager.member;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.net.URI;
 import java.util.NoSuchElementException;
 
@@ -69,8 +68,8 @@ public class MemberController {
             String address,
             String phoneNumber,
             LocalDate dateOfBirth,
-            LocalDateTime joinedAt,
-            LocalDateTime updatedAt,
+            LocalDate joinedAt,
+            LocalDate updatedAt,
             boolean active,
             boolean archived) {
 

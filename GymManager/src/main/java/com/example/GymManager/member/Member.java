@@ -1,7 +1,6 @@
 package com.example.GymManager.member;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import com.example.GymManager.membership.Membership;
 import java.util.ArrayList;
@@ -34,10 +33,10 @@ public class Member {
     private LocalDate dateOfBirth;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime joinedAt;
+    private LocalDate joinedAt;
 
     @Column(nullable = false)
-    private LocalDateTime updatedAt;
+    private LocalDate updatedAt;
 
     @Column(nullable = false)
     private boolean isActive;
@@ -54,8 +53,8 @@ private List<Membership> memberships = new ArrayList<>();
 
     @PrePersist 
     void onCreate() {
-        this.joinedAt = LocalDateTime.now();
-        this.updatedAt = LocalDateTime.now();
+        this.joinedAt = LocalDate.now();
+        this.updatedAt = LocalDate.now();
         this.isActive = true;
         this.isArchived = false;
     }
@@ -108,10 +107,10 @@ private List<Membership> memberships = new ArrayList<>();
     public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
-    public LocalDateTime getJoinedAt() {
+    public LocalDate getJoinedAt() {
         return joinedAt;
     }
-    public LocalDateTime getUpdatedAt() {
+    public LocalDate getUpdatedAt() {
         return updatedAt;
     }
     public boolean isActive() {
