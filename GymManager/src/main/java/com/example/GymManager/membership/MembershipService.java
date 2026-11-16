@@ -2,6 +2,7 @@ package com.example.GymManager.membership;
 
 import java.time.LocalDate;
 import java.util.NoSuchElementException;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +26,18 @@ public class MembershipService {
         this.membershipRepo = membershipRepo;
         this.memberRepo = memberRepo;
         this.planRepo = planRepo;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Membership> getMembershipsForMember(Long memberId) {
+        if(memberId == null) {
+            throw new IllegalArgumentException("Member ID cannot be null.");
+        }
+        if(!memberRepo.existsById(memberId)) {
+            throw new NoSuchElementException("Member not found with id: " + memberId);
+        }else{
+            return membershipRepo.findByMemberId(memberId);
+        }
     }
 
     public Membership createMembership(Long memberId, Long planId, LocalDate startDate) {

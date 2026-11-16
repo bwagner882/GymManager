@@ -9,9 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/plans")
 public class PlanController {
 
-    // TODO: a final PlanService field + a constructor that sets it
-    //       (same as MemberController lines 20-24)
-    final PlanService planService;
+    private final PlanService planService;
     
     PlanController(PlanService planService) {
         this.planService = planService;
