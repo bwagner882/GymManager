@@ -2,6 +2,7 @@ package com.example.GymManager.member;
 
 import java.time.LocalDate;
 import java.net.URI;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 import org.springframework.http.ResponseEntity;
@@ -25,6 +26,11 @@ public class MemberController {
     @GetMapping("/{memberId}")
     public MemberResponse getMemberById(@PathVariable Long memberId) {
         return MemberResponse.from(memberService.getMemberById(memberId));
+    }
+
+    @GetMapping()
+    public List<MemberResponse> getAllMembers(){
+        return memberService.getAllMembers().stream().map(MemberResponse::from).toList();
     }
 
     @PostMapping

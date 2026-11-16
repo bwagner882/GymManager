@@ -2,7 +2,7 @@ package com.example.GymManager.member;
 
 import java.time.LocalDate;
 import java.util.NoSuchElementException;
-
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,4 +36,9 @@ public class MemberService {
         return memberRepo.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Member not found with id: " + id));
     }
+
+    @Transactional (readOnly = true)
+    public List<Member> getAllMembers() {
+        return memberRepo.findAll();
+    }   
 }

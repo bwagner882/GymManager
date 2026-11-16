@@ -1,6 +1,9 @@
 package com.example.GymManager.plan;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
+
 
 @Service 
 public class PlanService {
@@ -8,5 +11,10 @@ public class PlanService {
 
     public PlanService(PlanRepo planRepo) {
         this.planRepo = planRepo;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Plan> getAllPlans() {
+        return planRepo.findAll();
     }
 }
