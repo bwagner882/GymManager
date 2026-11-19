@@ -50,7 +50,7 @@ export default function NewMemberPage() {
       {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleSubmit}>
-    
+
         <label>
           First name
           <input name="firstName" value={form.firstName} onChange={handleChange} />

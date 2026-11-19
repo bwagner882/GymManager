@@ -1,11 +1,11 @@
-import {formatLocalDate} from '../utils/dates';
+import { formatLocalDate } from '../utils/dates';
 import { Link } from 'react-router';
 
 function MemberCard({ member }) {
-    
+
     return (
         <div className="member-card">
-            <div className ={member.active ? 'active-card' : 'inactive-card'}>
+            <div className={member.active ? 'active-card' : 'inactive-card'}>
                 <h2>
                     <Link to={`/members/${member.id}`}>{member.firstName} {member.lastName}</Link>
                     {member.archived && <span className="badge">Archived</span>}
