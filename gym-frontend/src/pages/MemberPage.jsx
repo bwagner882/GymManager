@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import MemberList from '../components/MemberList';
-import { getJson } from '../api.js';
+import { getJson } from '../utils/api.js';
 
 
 export default function MemberPage(){

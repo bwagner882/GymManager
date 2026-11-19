@@ -9,6 +9,7 @@ function App() {
       <h1>Gym Manager</h1>
       <nav>
         <Link to="/members">Members</Link>
+        <Link to="/members/new">New Member</Link>
       </nav>
 
       <Routes>
@@ -16,6 +17,7 @@ function App() {
         <Route path="/members" element={<MemberPage />} />
         <Route path="/members/:id" element={<MemberDetailPage />} />
         <Route path="*" element={<p>Page not found</p>} />
+        <Route path="/members/new" element={<NewMemberPage />} />
       </Routes>
     </div>
   );
