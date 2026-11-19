@@ -47,14 +47,18 @@ public class MembershipService {
 
         Member member = memberRepo.findById(memberId)
                 .orElseThrow(() -> new NoSuchElementException("Member not found with id: " + memberId));
-        Plan plan = planRepo.findById(planId)
+        if(membershipRepo.findByMemberIdAndPlanId(memberId, planId).isPresent()) {
+            throw new IllegalArgumentException("Membership already exists for member with id: " + memberId + " and plan with id: " + planId);
+        }
+       
+                Plan plan = planRepo.findById(planId)
                 .orElseThrow(() -> new NoSuchElementException("Plan not found with id: " + planId));
-
+        
         Integer durationMonths = plan.getDuration();
         if (durationMonths == null || durationMonths <= 0) {
             throw new IllegalArgumentException("Plan duration must be a positive integer.");
         }
-
+    
         LocalDate endDate = startDate.plusMonths(durationMonths);
         Membership membership = new Membership(member, plan, startDate, endDate);
         return membershipRepo.save(membership);
