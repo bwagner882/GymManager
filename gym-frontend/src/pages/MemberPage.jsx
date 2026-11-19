@@ -19,7 +19,7 @@ export default function MemberPage() {
 					setError(err.message);
 				}
 			}
-			finally {
+			if (!ignore) {
 				setLoading(false);
 			}
 		}

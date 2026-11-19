@@ -3,7 +3,6 @@ import { postJson } from '../utils/api';
 import { formatLocalDate, todayLocalDate } from '../utils/dates';
 
 export default function AssignMembershipForm({ memberId, plans, onCreated }) {
-  // All hooks first, before any early return (Rules of Hooks)
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [planId, setPlanId] = useState('');
@@ -19,7 +18,6 @@ export default function AssignMembershipForm({ memberId, plans, onCreated }) {
     setError(null);
   }
 
-  // Step 1 of 2: validate and show the summary. No request yet.
   function handleSubmit(e) {
     e.preventDefault();
     setError(null);
@@ -34,7 +32,6 @@ export default function AssignMembershipForm({ memberId, plans, onCreated }) {
     setConfirming(true);
   }
 
-  // Step 2 of 2: the user explicitly confirmed, so now POST.
   async function handleConfirm() {
     setSaving(true);
     try {
@@ -45,14 +42,13 @@ export default function AssignMembershipForm({ memberId, plans, onCreated }) {
       onCreated(saved);
       reset();
     } catch (err) {
-      setError(err.message);   // e.g. the 409 from Spring
-      setConfirming(false);    // back to the form so the error is visible
+      setError(err.message);   
+      setConfirming(false);   
     } finally {
       setSaving(false);
     }
   }
 
-  // View 1: closed
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)}>
@@ -61,7 +57,6 @@ export default function AssignMembershipForm({ memberId, plans, onCreated }) {
     );
   }
 
-  // View 2: confirmation summary
   if (confirming) {
     const plan = plans.find(p => p.id === Number(planId));
     return (
@@ -81,7 +76,6 @@ export default function AssignMembershipForm({ memberId, plans, onCreated }) {
     );
   }
 
-  // View 3: the form
   return (
     <form onSubmit={handleSubmit}>
       <h3>Assign plan</h3>

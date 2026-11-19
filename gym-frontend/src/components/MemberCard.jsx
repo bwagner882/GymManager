@@ -16,7 +16,6 @@ function MemberCard({ member }) {
                 <p>Joined At: {formatLocalDate(member.joinedAt)}</p>
                 <p>Updated At: {formatLocalDate(member.updatedAt)}</p>
                 <p>Status: {member.active ? 'Active' : 'Inactive'}</p>
-                <p></p>
             </div>
         </div>
     );

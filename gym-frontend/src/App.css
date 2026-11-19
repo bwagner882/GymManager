@@ -11,6 +11,12 @@
     border-color: #f5c6cb;
 }
 
+nav {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
 .badge {
     background: #c33;
     color: white;
