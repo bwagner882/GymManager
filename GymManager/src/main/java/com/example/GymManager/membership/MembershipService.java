@@ -47,9 +47,10 @@ public class MembershipService {
 
         Member member = memberRepo.findById(memberId)
                 .orElseThrow(() -> new NoSuchElementException("Member not found with id: " + memberId));
-        if (membershipRepo.existsByMemberIdAndPlanIdAndStatus(memberId, planId, MembershipStatus.ACTIVE)) {
-            throw new IllegalStateException("Member already has an active membership on this plan.");
+        if (membershipRepo.existsByMemberIdAndStatus(memberId, MembershipStatus.ACTIVE)) {
+            throw new IllegalStateException("Member already has an active membership.");
         }
+
         Plan plan = planRepo.findById(planId)
                 .orElseThrow(() -> new NoSuchElementException("Plan not found with id: " + planId));
 

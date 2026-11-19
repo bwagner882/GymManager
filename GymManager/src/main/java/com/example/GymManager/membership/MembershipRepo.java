@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MembershipRepo extends JpaRepository<Membership, Long> {
 
-    boolean existsByMemberIdAndPlanIdAndStatus(Long memberId, Long planId, MembershipStatus status);
+    boolean existsByMemberIdAndStatus(Long memberId, MembershipStatus status);
 
     List<Membership> findByMemberId(Long memberId);
 
