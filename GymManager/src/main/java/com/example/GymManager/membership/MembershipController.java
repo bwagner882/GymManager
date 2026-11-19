@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class MembershipController {
 
     private final MembershipService membershipService;
-    
+
     public MembershipController(MembershipService membershipService) {
         this.membershipService = membershipService;
     }
@@ -38,13 +38,14 @@ public class MembershipController {
         return ResponseEntity.created(location).body(MembershipResponse.from(membership));
     }
 
-    public record CreateMembershipRequest(Long planId, LocalDate startDate) {}
+    public record CreateMembershipRequest(Long planId, LocalDate startDate) {
+    }
 
     public record MembershipResponse(Long id, Long planId, String planName,
-                                     LocalDate startDate, LocalDate endDate, MembershipStatus status) {
+            LocalDate startDate, LocalDate endDate, MembershipStatus status) {
         static MembershipResponse from(Membership m) {
             return new MembershipResponse(m.getId(), m.getPlan().getId(), m.getPlan().getName(),
-                                          m.getStartDate(), m.getEndDate(), m.getStatus());
+                    m.getStartDate(), m.getEndDate(), m.getStatus());
         }
     }
 }
