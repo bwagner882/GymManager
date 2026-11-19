@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { postJson } from '../utils/api';
 import { formatLocalDate, todayLocalDate } from '../utils/dates';
 
-export default function AssignMembershipForm({ memberId, plans, onCreated }) {
+export default function AssignMembershipForm({ memberId, plans, hasActive, onCreated }) {
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [planId, setPlanId] = useState('');
@@ -42,12 +42,22 @@ export default function AssignMembershipForm({ memberId, plans, onCreated }) {
       onCreated(saved);
       reset();
     } catch (err) {
-      setError(err.message);   
-      setConfirming(false);   
+      setError(err.message);
+      setConfirming(false);
     } finally {
       setSaving(false);
     }
   }
+
+  // View 0: blocked while the member has an active membership
+  if (hasActive) {
+    return (
+      <p className="note">
+        This member has an active membership. Cancel it to assign a new plan.
+      </p>
+    );
+  }
+
 
   if (!open) {
     return (

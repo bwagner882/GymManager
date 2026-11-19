@@ -4,6 +4,8 @@ import { getJson } from "../utils/api";
 import { formatLocalDate } from "../utils/dates";
 import MemberCard from "../components/MemberCard";
 import AssignMembershipForm from "../components/AssignMembershipForm";
+import MembershipItem from "../components/MembershipItem";
+
 
 export default function MemberDetailPage() {
     const { id } = useParams();
@@ -16,6 +18,12 @@ export default function MemberDetailPage() {
     function handleMembershipCreated(newMembership) {
         setMemberships(prev => [...prev, newMembership]);
     }
+    function handleMembershipCancelled(updated) {
+    setMemberships(prev => prev.map(m => (m.id === updated.id ? updated : m)));
+}
+
+const hasActive = memberships.some(m => m.status === 'ACTIVE');
+
 
     useEffect(() => {
         let ignore = false;
@@ -56,18 +64,18 @@ export default function MemberDetailPage() {
             {memberships.length === 0 ? (
                 <p>No memberships found for this member.</p>
             ) : (
-                <ul>
-                    {memberships.map((membership) => (
-                        <li key={membership.id}>
-                            <p>Plan: {membership.planName}</p>
-                            <p>Status: {membership.status}</p>
-                            <p>Start Date: {formatLocalDate(membership.startDate)}</p>
-                            <p>End Date: {formatLocalDate(membership.endDate)}</p>
-                        </li>
+                <ul className="membership-list">
+                    {memberships.map(m => (
+                        <MembershipItem
+                            key={m.id}
+                            memberId={id}
+                            membership={m}
+                            onCancelled={handleMembershipCancelled}
+                        />
                     ))}
                 </ul>
             )}
-            <AssignMembershipForm memberId={id} plans={plans} onCreated={handleMembershipCreated} />
+            <AssignMembershipForm memberId={id} plans={plans} hasActive={hasActive} onCreated={handleMembershipCreated} />
         </div>
     )
 

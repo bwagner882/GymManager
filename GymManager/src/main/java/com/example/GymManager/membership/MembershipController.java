@@ -38,6 +38,12 @@ public class MembershipController {
         return ResponseEntity.created(location).body(MembershipResponse.from(membership));
     }
 
+    @PostMapping("/{membershipId}/cancel")
+    public MembershipResponse cancelMembership(@PathVariable Long memberId,
+            @PathVariable Long membershipId) {
+        return MembershipResponse.from(membershipService.cancelMembership(memberId, membershipId));
+    }
+
     public record CreateMembershipRequest(Long planId, LocalDate startDate) {
     }
 

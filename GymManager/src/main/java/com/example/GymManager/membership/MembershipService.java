@@ -71,4 +71,26 @@ public class MembershipService {
                 .orElseThrow(() -> new NoSuchElementException("Membership not found with id: " + membershipId));
     }
 
+    @Transactional(readOnly = true)
+    public int expireOverdueMemberships() {
+        List<Membership> overdue = membershipRepo.findByStatusAndEndDateBefore(
+                MembershipStatus.ACTIVE, LocalDate.now());
+        overdue.forEach(m -> m.setStatus(MembershipStatus.EXPIRED));
+        return overdue.size();
+    }
+
+    public Membership cancelMembership(Long memberId, Long membershipId) {
+        Membership membership = membershipRepo.findById(membershipId)
+                .filter(m -> m.getMember().getId().equals(memberId))
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Membership " + membershipId + " not found for member " + memberId));
+
+        if (membership.getStatus() != MembershipStatus.ACTIVE) {
+            throw new IllegalStateException("Only active memberships can be cancelled.");
+        }
+
+        membership.setStatus(MembershipStatus.CANCELLED);
+        return membership; 
+    }
+
 }

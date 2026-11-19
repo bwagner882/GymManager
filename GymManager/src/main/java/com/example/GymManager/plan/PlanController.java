@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class PlanController {
 
     private final PlanService planService;
-    
+
     PlanController(PlanService planService) {
         this.planService = planService;
     }
