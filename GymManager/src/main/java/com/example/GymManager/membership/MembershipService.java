@@ -30,12 +30,12 @@ public class MembershipService {
 
     @Transactional(readOnly = true)
     public List<Membership> getMembershipsForMember(Long memberId) {
-        if(memberId == null) {
+        if (memberId == null) {
             throw new IllegalArgumentException("Member ID cannot be null.");
         }
-        if(!memberRepo.existsById(memberId)) {
+        if (!memberRepo.existsById(memberId)) {
             throw new NoSuchElementException("Member not found with id: " + memberId);
-        }else{
+        } else {
             return membershipRepo.findByMemberId(memberId);
         }
     }
@@ -47,21 +47,21 @@ public class MembershipService {
 
         Member member = memberRepo.findById(memberId)
                 .orElseThrow(() -> new NoSuchElementException("Member not found with id: " + memberId));
-        if(membershipRepo.findByMemberIdAndPlanId(memberId, planId).isPresent()) {
-            throw new IllegalArgumentException("Membership already exists for member with id: " + memberId + " and plan with id: " + planId);
+        if (membershipRepo.existsByMemberIdAndPlanIdAndStatus(memberId, planId, MembershipStatus.ACTIVE)) {
+            throw new IllegalStateException("Member already has an active membership on this plan.");
         }
-       
-                Plan plan = planRepo.findById(planId)
+        Plan plan = planRepo.findById(planId)
                 .orElseThrow(() -> new NoSuchElementException("Plan not found with id: " + planId));
-        
+
         Integer durationMonths = plan.getDuration();
         if (durationMonths == null || durationMonths <= 0) {
             throw new IllegalArgumentException("Plan duration must be a positive integer.");
         }
-    
+
         LocalDate endDate = startDate.plusMonths(durationMonths);
         Membership membership = new Membership(member, plan, startDate, endDate);
         return membershipRepo.save(membership);
+
     }
 
     @Transactional(readOnly = true)

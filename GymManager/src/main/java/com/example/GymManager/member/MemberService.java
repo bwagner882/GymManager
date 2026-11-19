@@ -37,8 +37,8 @@ public class MemberService {
                 .orElseThrow(() -> new NoSuchElementException("Member not found with id: " + id));
     }
 
-    @Transactional (readOnly = true)
+    @Transactional(readOnly = true)
     public List<Member> getAllMembers() {
         return memberRepo.findAll();
-    }   
+    }
 }

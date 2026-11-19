@@ -34,3 +34,14 @@ form input {
 .error {
     color: #c33;
 }
+
+.confirm-box {
+    border: 2px solid #c90;
+    border-radius: 8px;
+    padding: 12px;
+    background: #fff8e6;
+}
+
+button+button {
+    margin-left: 8px;
+}
