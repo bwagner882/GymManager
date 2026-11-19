@@ -51,7 +51,8 @@ export default function MemberDetailPage() {
                 <ul>
                     {memberships.map((membership) => (
                         <li key={membership.id}>
-
+                            <p>Membership {membership.planName}</p>
+                            <p>Status: {membership.status}</p>
                             <p>Start Date: {formatLocalDate(membership.startDate)}</p>
                             <p>End Date: {formatLocalDate(membership.endDate)}</p>
                         </li>

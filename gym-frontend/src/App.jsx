@@ -2,6 +2,7 @@ import './App.css';
 import { Routes, Route, Navigate, Link } from 'react-router';
 import MemberPage from './pages/MemberPage';
 import MemberDetailPage from './pages/MemberDetailPage';
+import NewMemberPage from './pages/NewMemberPage';
 
 function App() {
   return (
@@ -15,9 +16,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/members" replace />} />
         <Route path="/members" element={<MemberPage />} />
-        <Route path="/members/:id" element={<MemberDetailPage />} />
         <Route path="*" element={<p>Page not found</p>} />
         <Route path="/members/new" element={<NewMemberPage />} />
+        <Route path="/members/:id" element={<MemberDetailPage />} />
+
       </Routes>
     </div>
   );

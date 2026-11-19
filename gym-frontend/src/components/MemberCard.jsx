@@ -10,7 +10,7 @@ function MemberCard({ member }) {
                     <Link to={`/members/${member.id}`}>{member.firstName} {member.lastName}</Link>
                     {member.archived && <span className="badge">Archived</span>}
                 </h2>
-                <p>Membership ID: {member.id}</p>
+                <p>Member ID: {member.id}</p>
                 <p>Email: {member.email}</p>
                 <p>Phone: {member.phoneNumber}</p>
                 <p>Joined At: {formatLocalDate(member.joinedAt)}</p>

@@ -55,8 +55,6 @@ export default function NewMemberPage() {
           First name
           <input name="firstName" value={form.firstName} onChange={handleChange} />
         </label>
-        {/* TODO: the other 5 fields the same way.
-                  email → type="email", dateOfBirth → type="date", phoneNumber → type="tel" */}
         <label>
           Last name
           <input name="lastName" value={form.lastName} onChange={handleChange} />
