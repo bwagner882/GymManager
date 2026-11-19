@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/plans")
+@RequestMapping("/api/plans")
 public class PlanController {
 
     private final PlanService planService;
